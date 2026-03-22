@@ -2,10 +2,14 @@ import { Module } from '@nestjs/common';
 import { GasStationModule } from './gas-station/gas-station.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CepAbertoModule } from './cep-aberto/cep-aberto.module';
+import { XlsxModule } from './xlsx/xlsx.module';
+import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    CacheModule.register(),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
@@ -21,6 +25,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       }),
     }),
     GasStationModule,
+    CepAbertoModule,
+    XlsxModule,
   ],
 })
 export class AppModule {}

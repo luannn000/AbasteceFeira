@@ -12,7 +12,7 @@ export class Product {
   @Column()
   measurement: string;
 
-  @Column()
+  @Column({ type: 'decimal' })
   resalePrice: number;
 
   @ManyToOne(() => GasStation)

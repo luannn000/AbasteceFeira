@@ -13,10 +13,10 @@ export class GasStation {
   @Column()
   brand: string;
 
-  @Column()
+  @Column({ unique: true })
   cnpj: string;
 
-  @Column()
+  @Column({ unique: true })
   cep: string;
 
   @Column({
