@@ -8,3 +8,20 @@
 .loading span {
   font-size: 24px;
 }
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  margin-top: 5px;
+  gap: 5px;
+}
+
+.product {
+  padding: 5px 10px;
+  border-radius: 16px;
+}

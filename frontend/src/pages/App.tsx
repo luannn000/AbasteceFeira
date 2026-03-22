@@ -3,6 +3,9 @@ import useCenter from "../hooks/getCenter";
 import "./App.css";
 import { useQuery } from "@tanstack/react-query";
 import { getAllGasStations } from "../services/gas-station.service";
+import { gasStationMarker } from "../utils/icons";
+import { formatCnpj } from "../utils/cnpj";
+import { colors } from "../utils/colors";
 
 function App() {
   const { center } = useCenter();
@@ -43,7 +46,35 @@ function App() {
             d.coordinates.coordinates[1],
             d.coordinates.coordinates[0],
           ]}
-        ></Marker>
+          icon={gasStationMarker}
+        >
+          <Popup>
+            <div className="info">
+              <h3>{d.tradeName}</h3>
+              <span>
+                <strong>Bandeira:</strong> {d.brand}
+              </span>
+              <span>
+                <strong>CNPJ:</strong> {formatCnpj(d.cnpj)}
+              </span>
+              <span>
+                <strong>Data de coleta:</strong>{" "}
+                {new Date(d.collectionDate).toLocaleDateString("pt-br")}
+              </span>
+              <div className="products">
+                {d.products.map((p, i) => (
+                  <div
+                    key={p.id}
+                    className="product"
+                    style={{ backgroundColor: colors[i % colors.length] }}
+                  >
+                    {p.name} - {p.resalePrice}/{p.measurement}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Popup>
+        </Marker>
       ))}
     </MapContainer>
   );
