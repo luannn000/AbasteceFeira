@@ -31,8 +31,8 @@ export class GasStationService {
   ) {}
 
   async registerGasStations(file: Express.Multer.File) {
-    await this.gasStationRepository.deleteAll();
     await this.productRepository.deleteAll();
+    await this.gasStationRepository.deleteAll();
 
     const rows = await this.xlsxService.readXlsx<ANPColumns>(file.buffer);
 
@@ -102,7 +102,11 @@ export class GasStationService {
       this.productRepository.save(product);
     });
 
-    const toCache = await this.gasStationRepository.find();
+    const toCache = await this.gasStationRepository.find({
+      relations: {
+        products: true,
+      },
+    });
     this.cacheManager.set('gas-stations', toCache);
 
     return 'Postos de gasolinas mapeados';
@@ -112,7 +116,12 @@ export class GasStationService {
     const cache = await this.cacheManager.get<GasStation[]>('gas-stations');
     if (cache) return cache;
 
-    const gasStations = await this.gasStationRepository.find();
+    const gasStations = await this.gasStationRepository.find({
+      relations: {
+        products: true,
+      },
+    });
+    this.cacheManager.set('gas-stations', gasStations);
     return gasStations;
   }
 }
