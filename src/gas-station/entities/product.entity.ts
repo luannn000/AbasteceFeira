@@ -15,6 +15,8 @@ export class Product {
   @Column({ type: 'decimal' })
   resalePrice: number;
 
-  @ManyToOne(() => GasStation)
+  @ManyToOne(() => GasStation, {
+    cascade: true,
+  })
   gasStation: GasStation;
 }

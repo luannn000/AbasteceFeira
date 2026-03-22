@@ -6,11 +6,9 @@ import { XlsxModule } from 'src/xlsx/xlsx.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { GasStation } from './entities/gas-station.entity';
 import { Product } from './entities/product.entity';
-import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
   imports: [
-    CacheModule,
     CepAbertoModule,
     XlsxModule,
     TypeOrmModule.forFeature([GasStation, Product]),

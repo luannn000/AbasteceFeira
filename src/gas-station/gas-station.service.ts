@@ -31,6 +31,9 @@ export class GasStationService {
   ) {}
 
   async registerGasStations(file: Express.Multer.File) {
+    await this.gasStationRepository.deleteAll();
+    await this.productRepository.deleteAll();
+
     const rows = await this.xlsxService.readXlsx<ANPColumns>(file.buffer);
 
     const gasStationsToMap = rows.filter(
