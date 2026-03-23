@@ -35,7 +35,10 @@ function App() {
       center={center}
       style={{ width: "100%", height: "100%" }}
     >
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      <TileLayer
+        attribution="Contato: luancgoes100@gmail.com"
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
       <Marker position={center}>
         <Tooltip>Você</Tooltip>
       </Marker>
