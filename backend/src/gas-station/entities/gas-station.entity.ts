@@ -17,7 +17,10 @@ export class GasStation {
   cnpj: string;
 
   @Column({ unique: true })
-  cep: string;
+  cep: number;
+
+  @Column()
+  neighborhood: string;
 
   @Column({
     type: 'geography',

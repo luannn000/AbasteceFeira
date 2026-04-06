@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { GasStationModule } from './gas-station/gas-station.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { CepAbertoModule } from './cep-aberto/cep-aberto.module';
+import { LocationIQModule } from './locationiq/locationiq.module';
 import { XlsxModule } from './xlsx/xlsx.module';
 import { CacheModule } from '@nestjs/cache-manager';
 
@@ -25,7 +25,7 @@ import { CacheModule } from '@nestjs/cache-manager';
       }),
     }),
     GasStationModule,
-    CepAbertoModule,
+    LocationIQModule,
     XlsxModule,
   ],
 })
