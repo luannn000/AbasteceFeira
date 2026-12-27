@@ -1,70 +1,36 @@
 services:
-  postgres:
-    image: postgis/postgis:17-3.5-alpine
-    container_name: abastecefeira-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${DATABASE_DATABASE:-abastecefeira}
-      POSTGRES_USER: ${DATABASE_USER:-postgres}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-postgres}
-    expose:
-      - "5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U ${DATABASE_USER:-postgres} -d ${DATABASE_DATABASE:-abastecefeira}",
-        ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - internal
-
   backend:
     build:
       context: ./backend
     container_name: abastecefeira-backend
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
       PORT: 3000
-      DATABASE_HOST: postgres
+      DATABASE_HOST: shared-postgres
       DATABASE_PORT: 5432
-      DATABASE_USER: ${DATABASE_USER:-postgres}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-postgres}
+      DATABASE_USER: ${DATABASE_USER:-abastecefeira}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-abastecefeira}
       DATABASE_DATABASE: ${DATABASE_DATABASE:-abastecefeira}
-      LOCATIONIQ_API_KEY: ${LOCATIONIQ_API_KEY:-}
-      SECRET_KEY: ${SECRET_KEY:-change-me}
-    expose:
-      - "3000"
+      LOCATIONIQ_API_KEY: ${LOCATIONIQ_API_KEY}
+      SECRET_KEY: ${SECRET_KEY}
+    ports:
+      - "127.0.0.1:3000:3000"
     networks:
-      - internal
-      - external
+      - default
+      - db
 
   frontend:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+        VITE_API_URL: ${VITE_API_URL:-/api}
     container_name: abastecefeira-frontend
     restart: unless-stopped
     depends_on:
       - backend
     ports:
-      - "8080:80"
-    networks:
-      - external
-
-volumes:
-  postgres_data:
+      - "127.0.0.1:8080:80"
 
 networks:
-  internal:
-    driver: bridge
-  external:
-    driver: bridge
+  db:
+    external: true
